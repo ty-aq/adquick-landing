@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AdQuick × Analytics — Plan, Buy & Measure OOH</title>
+  <meta name="description" content="The easiest way to plan, buy, and measure out-of-home campaigns. Real-time impressions, audience indexing, and cross-media CPM benchmarks across 1,600+ media owners." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,800;8..60,900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ── 1. HERO ─────────────────────────────────────────── -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div class="hero-left">
+      <div class="brand-badge">
+        <div class="logo-circle">AQ</div>
+        <span class="brand-name">AdQuick</span>
+      </div>
+      <h1 class="hero-title">
+        Easiest Way To Plan, Buy, And <em>Measure</em> OOH Campaigns
+      </h1>
+      <p class="hero-sub">
+        Geopath-certified impressions, mobile-panel audience indexing,
+        and cross-media CPM benchmarks — built into every billboard you buy.
+      </p>
+      <div class="hero-cta">
+        <a href="#preview" class="btn btn-light">See It Live <span>↓</span></a>
+        <a href="#book" class="btn btn-ghost">Talk to Analytics</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="billboard-mock">
+        <div class="billboard-frame">
+          <div class="billboard-screen">
+            <div class="mock-stat-row">
+              <div class="mock-stat"><b>90.7M</b><span>impressions</span></div>
+              <div class="mock-stat"><b>$5.20</b><span>CPM</span></div>
+            </div>
+            <div class="mock-headline">Measurement-first OOH</div>
+            <div class="mock-sub">25 boards · Hwy 101 · 30 days</div>
+          </div>
+          <div class="billboard-posts">
+            <span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ── 2. PARTNERS ─────────────────────────────────────── -->
+<section class="partners">
+  <div class="container">
+    <p class="eyebrow">Join brands measuring on AdQuick</p>
+    <div class="logo-row">
+      <span class="brand-logo lg-nextdoor">Nextdoor</span>
+      <span class="brand-logo lg-klarna">Klarna</span>
+      <span class="brand-logo lg-shopify">Shopify</span>
+      <span class="brand-logo lg-amazon">amazon</span>
+      <span class="brand-logo lg-apple"></span>
+      <span class="brand-logo lg-meta">Meta</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── 3. LIVE BILLBOARD PREVIEW ───────────────────────── -->
+<section id="preview" class="preview">
+  <div class="container">
+    <h2 class="section-title">Browse & buy billboards anywhere</h2>
+    <p class="section-sub">Live preview · Highway 101 corridor, San Jose → San Francisco</p>
+
+    <div class="preview-card">
+      <div class="preview-kpis" id="previewKpis"></div>
+      <div class="preview-main">
+        <div id="map" class="map-box"></div>
+        <aside class="preview-side">
+          <div class="side-head">
+            <strong id="sideCount">25</strong> billboards available
+            <div class="side-filter">
+              <select id="fmtSelect">
+                <option value="all">All formats</option>
+                <option value="Static">Static bulletin</option>
+                <option value="Digital">Digital bulletin</option>
+                <option value="Poster">Junior poster</option>
+                <option value="Furniture">Street furniture</option>
+              </select>
+            </div>
+          </div>
+          <div id="cardList" class="side-list"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 4. FEATURES (4 alternating) ─────────────────────── -->
+<section class="features">
+  <div class="container">
+    <p class="eyebrow center">How it works</p>
+    <h2 class="section-title center">Plan, buy, and measure out-of-home advertising — all in one place</h2>
+
+    <!-- F1 -->
+    <div class="feature feature-tl">
+      <div class="feat-text">
+        <h3>Access to every market and media format</h3>
+        <p>Traditional + programmatic outdoor advertising inventory from over <b>1,600 media owners</b> across 100+ countries.</p>
+        <p>Get supplier-direct pricing without hunting for it — if you're quoted a better price elsewhere, we'll match it.</p>
+        <a class="btn-text" href="#preview">See live inventory →</a>
+      </div>
+      <div class="feat-visual">
+        <div class="feat-card">
+          <div class="feat-card-head">
+            <div class="dot blue"></div><span>Inventory</span>
+            <span class="feat-tag">1,612 units shown</span>
+          </div>
+          <table class="inv-mini">
+            <tr><td><b>Mountain View · Shoreline</b><br><span>14×48 Static · NB</span></td><td class="r">$28K<br><span>5.2M impr</span></td></tr>
+            <tr><td><b>Palo Alto · San Antonio</b><br><span>14×48 Static · NB</span></td><td class="r">$26K<br><span>4.9M impr</span></td></tr>
+            <tr><td><b>Sunnyvale · Lawrence</b><br><span>14×48 Digital · NB</span></td><td class="r">$45K<br><span>3.3M impr</span></td></tr>
+            <tr><td><b>Redwood City · Whipple</b><br><span>14×48 Digital · SB</span></td><td class="r">$38K<br><span>3.1M impr</span></td></tr>
+            <tr><td><b>SFO · Airport Blvd</b><br><span>14×48 Digital · NB</span></td><td class="r">$44K<br><span>3.6M impr</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- F2 -->
+    <div class="feature feature-tr">
+      <div class="feat-text">
+        <h3>Hyper-targeting on real behavioral panels</h3>
+        <p>Any behavioral audience you target online can be mapped against location data for OOH placements.</p>
+        <p>Using 1st-party data, share customer ZIPs so we can strategically target geographies — every unit comes with audience indexes, demographics, and historical performance.</p>
+        <a class="btn-text" href="#audience">See audience indexing →</a>
+      </div>
+      <div class="feat-visual">
+        <div class="feat-card" id="audience">
+          <div class="feat-card-head">
+            <div class="dot purple"></div><span>Audience indexes</span>
+            <span class="feat-tag">100 = US parity</span>
+          </div>
+          <div class="chart-wrap" style="height:260px">
+            <canvas id="chartIndex"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- F3 -->
+    <div class="feature feature-tl">
+      <div class="feat-text">
+        <h3>Real-time performance tracking</h3>
+        <p>Measure foot-traffic, search, brand lift, and web + app conversions tied to outdoor placements.</p>
+        <p>Monitor and optimize live — flight-level reach, frequency, and incremental lift updated daily.</p>
+        <a class="btn-text" href="#book">Get a measurement plan →</a>
+      </div>
+      <div class="feat-visual">
+        <div class="feat-card">
+          <div class="feat-card-head">
+            <div class="dot pink"></div><span>Campaign · Hwy 101</span>
+            <span class="feat-tag">Live · 30 days</span>
+          </div>
+          <div class="perf-row">
+            <div class="perf-stat"><b>+18.4%</b><span>Brand lift</span></div>
+            <div class="perf-stat"><b>2.7×</b><span>ROAS</span></div>
+            <div class="perf-stat"><b>0.34%</b><span>Visit lift</span></div>
+            <div class="perf-stat"><b>72%</b><span>Reach</span></div>
+          </div>
+          <div class="chart-wrap" style="height:160px">
+            <canvas id="chartDaily"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- F4 -->
+    <div class="feature feature-tr">
+      <div class="feat-text">
+        <h3>Automated campaign fulfillment</h3>
+        <p>Contracting and production are handled in-platform, with a few clicks.</p>
+        <p>Access to AdQuick's in-house strategy team throughout planning, launch, and measurement.</p>
+        <a class="btn-text" href="#book">See a sample plan →</a>
+      </div>
+      <div class="feat-visual">
+        <div class="feat-card">
+          <div class="feat-card-head">
+            <div class="dot green"></div><span>Campaign fulfillment</span>
+            <span class="feat-tag">3 of 5 complete</span>
+          </div>
+          <div class="progress-bar"><div style="width:60%"></div></div>
+          <ul class="checklist">
+            <li class="done"><span class="check">✓</span> Review &amp; sign contract</li>
+            <li class="done"><span class="check">✓</span> Checkout</li>
+            <li class="done"><span class="check">✓</span> Download design specs</li>
+            <li><span class="check"></span> Upload design assets</li>
+            <li><span class="check"></span> Configure analytics</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 5. CROSS-MEDIA CPM ──────────────────────────────── -->
+<section class="bench">
+  <div class="container">
+    <p class="eyebrow center">Measurement-grade</p>
+    <h2 class="section-title center">OOH that prices like digital, measures like TV</h2>
+    <p class="section-sub center">SF DMA cross-media CPM · cost per 1,000 impressions</p>
+    <div class="bench-card">
+      <div class="chart-wrap" style="height:280px"><canvas id="chartCPM"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 6. RESOURCES ────────────────────────────────────── -->
+<section class="resources">
+  <div class="container">
+    <h2 class="section-title">Resources</h2>
+    <div class="res-grid">
+      <a class="res-card" href="#preview">
+        <div class="res-thumb res-thumb-map"></div>
+        <h4>Billboards near me</h4>
+        <p>AdQuick's strategy team helps you find targeted placements from 1,500+ vendors.</p>
+      </a>
+      <a class="res-card" href="#book">
+        <div class="res-thumb res-thumb-chart"></div>
+        <h4>Analytics case study</h4>
+        <p>How brands drive full-funnel performance with OOH — measurement, modeling, attribution.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── 7. CTA ──────────────────────────────────────────── -->
+<section id="book" class="cta">
+  <div class="container cta-grid">
+    <div class="cta-left">
+      <div class="brand-badge">
+        <div class="logo-circle">AQ</div>
+        <span class="brand-name">AdQuick</span>
+      </div>
+      <h2>Let's talk OOH <span>→</span></h2>
+      <p>Bring a campaign, a brief, or just a market in mind. Our analytics team will build a measurement plan with you.</p>
+    </div>
+    <div class="cta-right">
+      <div class="cal-card">
+        <div class="cal-head">Select a day</div>
+        <div class="cal-month">May 2026</div>
+        <div class="cal-grid">
+          <span class="dow">S</span><span class="dow">M</span><span class="dow">T</span><span class="dow">W</span><span class="dow">T</span><span class="dow">F</span><span class="dow">S</span>
+          <span class="dim">26</span><span class="dim">27</span><span class="dim">28</span><span class="dim">29</span><span class="dim">30</span><span class="dim">1</span><span>2</span>
+          <span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+          <span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span>
+          <span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span>
+          <span>24</span><span>25</span><span>26</span><span class="hl">27</span><span>28</span><span>29</span><span>30</span>
+          <span>31</span>
+        </div>
+        <div class="cal-tz">Central Time — US &amp; Canada (CDT)</div>
+        <a class="btn btn-light btn-block" href="mailto:tyler@adquick.com?subject=OOH%20measurement%20chat">Book a 30-min chat →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-row">
+    <span>© 2026 AdQuick · Analytics</span>
+    <span class="footer-links">
+      <a href="https://adquick.com">adquick.com</a>
+      <a href="#preview">Live preview</a>
+      <a href="#book">Contact</a>
+    </span>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
